@@ -77,6 +77,7 @@ spleef.registerArea(spleefArea); //Register the area to the spleef game.
 ```
 As you can see, very simple. We won't be using it in this tutorial, but Areas act very much like WorldGuard regions in the way that they can have their own ArenaSettings.
 
+## Step 2: Game Events
 ### GameStartEvent
 
 Our game should now work as-is. You can join the server the plugin is loaded on, and you should automatically be teleported to the lobby location. If you get a second account and join (or set minimum players to 1), the countdown will start. However, even though the game will start and teleport you to a random spawn, nothing else will happen. This is what GameStartEvent is for.
