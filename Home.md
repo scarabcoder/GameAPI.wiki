@@ -105,7 +105,44 @@ GameAPI uses GamePlayer instead of Bukkit's Player object for keeping track of p
 
 ```Java
 for(GamePlayer player : e.getGame().getPlayers()){
-
+    if(player.isOnline()){
+        ItemStack shovel = new ItemStack(Material.DIAMOND_SHOVEL);
+        player.getOnlinePlayer().getInventory().setItem(0, shovel);
+    }
 }
 
 ```
+
+Now when the game starts, all players in the game will get a diamond shovel in the first slot of their hotbar.
+
+### PlayerJoinGameEvent
+I like to be able to alert players in the game when a new player joins. In this event, we'll be sending a message to all players in the game.
+
+Go ahead and create the class `PlayerJoinListener`, and make it implement Listener, then register the event to your plugin (just like we did with the `GameStartListener`). Now create a function in `PlayerJoinListener`:
+
+```Java
+@EventHandler
+public void onPlayerJoinGame(PlayerJoinGameEvent e){
+    if(e.getGame().getGameStatus.equals(GameStatus.WAITING)){ //We only want to send messages before the game starts
+        //"ScarabCoder joined the game (1/8)
+        e.getGame().sendMessage(e.getPlayer().getPlayer().getName() + " joined the game (" + e.getGame().getPlayers().size() + "/" + e.getGame().getGameSettings().getMaximumPlayers() + ")");
+        e.getPlayer().getOnlinePlayer().getInventory().clear(); //The player shouldn't have anything in their inventory
+    }
+}
+```
+
+That should now work just fine. Go ahead and test it now; you should get the message when you join, and after the countdown finishes you'll be teleported to the arena with your diamond shovel.
+
+### PlayerLeaveAreaEvent (Game Logic)
+Now let's code the game logic. This is where the Area we created earlier ("spleefArena") will come into use. Create another class and call it `AreaListener`. Make it implement `Listener` and register it to your plugin. Inside the class, create this method:
+
+```Java
+@EventHandler
+public void onPlayerLeaveArea(PlayerLeaveAreaEvent e){
+    if(e.getArea().getName().equals("spleefArena"){
+        
+    }
+}
+```
+### More coming soon.
+Hopefully this is enough to give you an idea of how GameAPI works. I hope to add more to this page soon.
